@@ -1,0 +1,97 @@
+const SANTOS = [
+// ENERO
+"|San Basilio Magno|Santísimo Nombre de Jesús|Santa Ángela de Foligno|San Simeón Estilita||San Raimundo de Peñafort|San Severino de Nórico|San Adrián de Canterbury|San Gonzalo de Amarante|San Higinio|San Benito Biscop|San Hilario de Poitiers|San Félix de Nola|San Pablo Ermitaño|San Marcelo I|San Antonio Abad|Santa Prisca|San Mario|San Fabián y San Sebastián|Santa Inés|San Vicente|San Ildefonso|San Francisco de Sales|La Conversión de San Pablo|San Timoteo y San Tito|Santa Ángela de Mérici|Santo Tomás de Aquino|San Valero|Santa Martina|San Juan Bosco",
+// FEBRERO
+"San Cecilio|La Presentación del Señor|San Blas|San Andrés Corsini|Santa Águeda|San Pablo Miki|San Ricardo|San Jerónimo Emiliano|Santa Apolonia|Santa Escolástica|Nuestra Señora de Lourdes|Santa Eulalia de Barcelona|Santa Catalina de Ricci|San Valentín|San Claudio de la Colombière|San Onésimo|Los Siete Santos Fundadores de los Servitas|San Simeón de Jerusalén|San Conrado|San Eleuterio|San Pedro Damián|La Cátedra de San Pedro|San Policarpo|San Matías|San Néstor|San Alejandro de Alejandría|San Gabriel de la Dolorosa|San Román|San Osvaldo",
+// MARZO
+"San Albino|San Simplicio|Santa Cunegunda|San Casimiro|San Adrián de Cesarea|Santa Coleta|Santas Perpetua y Felicidad|San Juan de Dios|Santa Francisca Romana|San Juan Ogilvie|San Eulogio de Córdoba|San Maximiliano|Santa Eufrasia|Santa Matilde|Santa Luisa de Marillac|San Heriberto|San Patricio|San Cirilo de Jerusalén|San José|San Martín de Braga|San Serapión|Santa Lea|Santo Toribio de Mogrovejo|San Gabriel Arcángel|La Anunciación del Señor|San Braulio|San Ruperto|San Sixto III|San Ludolfo|San Juan Clímaco|San Benjamín",
+// ABRIL
+"San Hugo de Grenoble|San Francisco de Paula|San Ricardo de Chichester|San Isidoro de Sevilla|San Vicente Ferrer|San Celestino I|San Juan Bautista de La Salle|San Dionisio de Corinto|Santa Casilda|San Ezequiel|San Estanislao|San Julio I|San Martín I|San Tiburcio|Santa Basilisa|Santa Bernardita|San Aniceto|San Perfecto|San León IX|Santa Inés de Montepulciano|San Anselmo|San Sotero|San Jorge|San Fidel de Sigmaringa|San Marcos Evangelista|Nuestra Señora del Buen Consejo|Santa Zita|San Pedro Chanel|Santa Catalina de Siena|San Pío V",
+// MAYO
+"San José Obrero|San Atanasio|Santos Felipe y Santiago|San Florián|San Ángel de Sicilia|San Juan ante Portam Latinam|Santa Flavia Domitila|San Víctor|San Pacomio|San Juan de Ávila|San Ignacio de Láconi|San Pancracio|Nuestra Señora de Fátima|San Matías Apóstol|San Isidro Labrador|San Juan Nepomuceno|San Pascual Bailón|San Juan I|San Celestino V|San Bernardino de Siena|San Cristóbal Magallanes|Santa Rita de Casia|San Desiderio|María Auxiliadora|San Beda el Venerable|San Felipe Neri|San Agustín de Canterbury|San Germán de París|San Maximino|San Fernando|La Visitación de la Virgen María",
+// JUNIO
+"San Justino|San Marcelino y San Pedro|San Carlos Lwanga|San Francisco Caracciolo|San Bonifacio|San Norberto|San Roberto de Newminster|San Medardo|San Efrén|San Mauricio|San Bernabé|San Onofre|San Antonio de Padua|San Eliseo|San Vito|San Juan Francisco Regis|San Rainiero|San Gregorio Barbarigo|San Romualdo|San Silverio|San Luis Gonzaga|San Paulino de Nola|San José Cafasso|San Juan Bautista|San Guillermo|San Josemaría Escrivá|San Cirilo de Alejandría|San Ireneo|San Pedro y San Pablo|Santos Protomártires de Roma",
+// JULIO
+"San Junípero Serra|San Proceso|Santo Tomás Apóstol|Santa Isabel de Portugal|San Antonio María Zaccaria|Santa María Goretti|San Fermín|San Adrián III|San Agustín Zhao Rong|Santa Amalia|San Benito de Nursia|San Juan Gualberto|San Enrique|San Camilo de Lelis|San Buenaventura|Nuestra Señora del Carmen|San Alejo|San Federico|Santa Justa y Santa Rufina|San Elías|San Lorenzo de Brindis|Santa María Magdalena|Santa Brígida|Santa Cristina|Santiago Apóstol|Santos Joaquín y Ana|San Pantaleón|San Nazario|Santa Marta|San Pedro Crisólogo|San Ignacio de Loyola",
+// AGOSTO
+"San Alfonso María de Ligorio|San Eusebio de Vercelli|Santa Lidia|San Juan María Vianney|Nuestra Señora de las Nieves|La Transfiguración del Señor|San Cayetano|Santo Domingo de Guzmán|Santa Teresa Benedicta de la Cruz|San Lorenzo|Santa Clara de Asís|Santa Juana Francisca de Chantal|San Hipólito|San Maximiliano Kolbe||San Roque|San Jacinto|Santa Elena|San Juan Eudes|San Bernardo|San Pío X|Santa María Reina|Santa Rosa de Lima|San Bartolomé|San Luis de Francia|Santa Teresa de Jesús Jornet|Santa Mónica|San Agustín de Hipona|El Martirio de San Juan Bautista|San Félix|San Ramón Nonato",
+// SEPTIEMBRE
+"San Gil|San Antolín|San Gregorio Magno|Santa Rosalía|Santa Teresa de Calcuta|San Zacarías|Santa Regina|La Natividad de la Virgen María|San Pedro Claver|San Nicolás de Tolentino|San Proto|El Santísimo Nombre de María|San Juan Crisóstomo|La Exaltación de la Santa Cruz|Nuestra Señora de los Dolores|San Cornelio y San Cipriano|San Roberto Belarmino|San José de Cupertino|San Jenaro|San Andrés Kim|San Mateo|San Mauricio|San Pío de Pietrelcina|Nuestra Señora de la Merced|San Cleofás|San Cosme y San Damián|San Vicente de Paúl|San Wenceslao|San Miguel, San Gabriel y San Rafael|San Jerónimo",
+// OCTUBRE
+"Santa Teresa del Niño Jesús|Los Santos Ángeles Custodios|San Gerardo|San Francisco de Asís|San Plácido|San Bruno|Nuestra Señora del Rosario|Santa Pelagia|San Dionisio|San Francisco de Borja|San Juan XXIII|Nuestra Señora del Pilar|San Eduardo|San Calixto I|Santa Teresa de Jesús|Santa Eduvigis|San Ignacio de Antioquía|San Lucas Evangelista|San Pedro de Alcántara|San Juan Cancio|Santa Úrsula|San Juan Pablo II|San Juan de Capistrano|San Antonio María Claret|San Crisanto|San Evaristo|San Florencio|San Judas Tadeo y San Simón|San Narciso|San Alonso Rodríguez|San Wolfgang",
+// NOVIEMBRE
+"|La Conmemoración de los Fieles Difuntos|San Martín de Porres|San Carlos Borromeo|San Zacarías e Isabel|San Leonardo|San Ernesto|San Godofredo|Nuestra Señora de la Almudena|San León Magno|San Martín de Tours|San Josafat|San Diego de Alcalá|San Serapio|San Alberto Magno|Santa Margarita de Escocia|Santa Isabel de Hungría|San Romano|Santa Matilde de Hackeborn|San Edmundo|La Presentación de la Virgen María|Santa Cecilia|San Clemente I|San Andrés Dung-Lac|Santa Catalina de Alejandría|San Leonardo de Puerto Mauricio|San Facundo y San Primitivo|San Santiago de la Marca|San Saturnino|San Andrés",
+// DICIEMBRE
+"San Eloy|Santa Bibiana|San Francisco Javier|Santa Bárbara|San Sabas|San Nicolás de Bari|San Ambrosio||San Juan Diego|Nuestra Señora de Loreto|San Dámaso I|Nuestra Señora de Guadalupe|Santa Lucía|San Juan de la Cruz|San Valeriano|Santa Adelaida|San Lázaro|Nuestra Señora de la O|San Urbano V|Santo Domingo de Silos|San Pedro Canisio|Santa Francisca Javiera Cabrini|San Juan de Kety|Santa Adela||San Esteban|San Juan Evangelista|Los Santos Inocentes|Santo Tomás Becket|San Sabino|San Silvestre I"
+].map(m => m.split("|"));
+
+const MES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MES_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DIA_ES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const DIA_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+// Festivos nacionales y fechas importantes (clave "mes-dia")
+const FESTIVOS = {
+  "1-1":  {es:"Año Nuevo", en:"New Year's Day", nac:1},
+  "1-6":  {es:"día de Reyes (Epifanía del Señor)", en:"Epiphany (Three Kings' Day)", nac:1},
+  "2-14": {es:"San Valentín, Día de los Enamorados", en:"Valentine's Day"},
+  "3-19": {es:"Día del Padre", en:"Father's Day (Spain)"},
+  "4-23": {es:"Día del Libro y Sant Jordi", en:"Book Day and Sant Jordi"},
+  "5-1":  {es:"Día del Trabajo", en:"Labour Day", nac:1},
+  "7-25": {es:"Día de Santiago Apóstol, patrón de España", en:"Feast of Saint James, patron of Spain"},
+  "8-15": {es:"día de la Asunción de la Virgen", en:"Assumption of Mary", nac:1},
+  "10-12":{es:"Fiesta Nacional de España (Día de la Hispanidad)", en:"National Day of Spain (Hispanic Day)", nac:1},
+  "11-1": {es:"día de Todos los Santos", en:"All Saints' Day", nac:1},
+  "12-6": {es:"Día de la Constitución Española", en:"Spanish Constitution Day", nac:1},
+  "12-8": {es:"día de la Inmaculada Concepción", en:"Feast of the Immaculate Conception", nac:1},
+  "12-24":{es:"Nochebuena", en:"Christmas Eve"},
+  "12-25":{es:"día de Navidad", en:"Christmas Day", nac:1},
+  "12-28":{es:"día de los Santos Inocentes", en:"Holy Innocents' Day (Spanish April Fools)"},
+  "12-31":{es:"Nochevieja", en:"New Year's Eve"}
+};
+
+function pascua(y){ // algoritmo de Meeus/Jones/Butcher
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+  f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
+  i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+  mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1;
+  return Date.UTC(y,mes-1,dia);
+}
+const key = ts => { const d=new Date(ts); return (d.getUTCMonth()+1)+"-"+d.getUTCDate(); };
+
+export default {
+  async fetch(req) {
+    const u = new URL(req.url);
+   const en = u.pathname.endsWith("en");
+const soloFiestas = u.pathname.includes("fiestas");
+
+    // Fecha de hoy en Madrid
+    const [y,m,d] = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"})
+      .format(new Date()).split("-").map(Number);
+    const dow = new Date(Date.UTC(y,m-1,d)).getUTCDay();
+
+    // Festivos del año (fijos + móviles)
+    const F = {...FESTIVOS};
+    const P = pascua(y), DAY = 86400000;
+    F[key(P-3*DAY)] = {es:"Jueves Santo", en:"Maundy Thursday"};
+    F[key(P-2*DAY)] = {es:"Viernes Santo", en:"Good Friday", nac:1};
+    F[key(P)]       = {es:"Domingo de Resurrección (Pascua)", en:"Easter Sunday"};
+    const dm = new Date(Date.UTC(y,4,1)).getUTCDay();
+    F["5-"+(1+(7-dm)%7)] = F["5-"+(1+(7-dm)%7)] || {es:"Día de la Madre", en:"Mother's Day (Spain)"};
+
+    const fest = F[m+"-"+d];
+    const fn = fest ? (en ? fest.en : fest.es) : "";
+    const santo = (SANTOS[m-1] && SANTOS[m-1][d-1]) || "";
+
+    let t = en
+      ? `Today is ${DIA_EN[dow]}, ${MES_EN[m-1]} ${d}, ${y}`
+      : `Hoy es ${DIA_ES[dow]}, ${d} de ${MES_ES[m-1]} de ${y}`;
+
+    if (fn) t += ", " + fn;
+    if (!soloFiestas && santo) {
+      t += fn ? (en ? `. Saint's day: ${santo}` : `. Santoral: ${santo}`)
+              : (en ? `. Saint's day: ${santo}` : `, día de ${santo}`);
+    }
+    return new Response(t, {headers:{"content-type":"text/plain; charset=utf-8"}});
+  }
+};
