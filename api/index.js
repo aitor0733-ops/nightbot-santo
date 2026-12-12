@@ -62,6 +62,36 @@ const key = ts => { const d=new Date(ts); return (d.getUTCMonth()+1)+"-"+d.getUT
 export default {
   async fetch(req) {
     const u = new URL(req.url);
+        const hoyMadrid = () => new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"})
+      .format(new Date()).split("-").map(Number);
+    const txt = s => new Response(s, {headers:{"content-type":"text/plain; charset=utf-8"}});
+
+    // !servidores
+    if (u.pathname.includes("servidores")) {
+      try {
+        const r = await fetch("https://status.epicgames.com/api/v2/summary.json");
+        const j = await r.json();
+        const inc = (j.incidents || []).filter(i => /fortnite/i.test(i.name));
+        if (!inc.length) return txt("Servidores de Fortnite: Epic no reporta incidencias ahora mismo ✅ Si te falla algo, puede ser tu conexión.");
+        return txt("⚠️ Epic reporta: " + inc.map(i => i.name).join(" | "));
+      } catch (e) {
+        return txt("No he podido consultar el estado ahora. Míralo aquí: https://status.epicgames.com");
+      }
+    }
+
+    // !cumple
+    if (u.pathname.includes("cumple")) {
+      const CUMPLE_MES = 6;
+      const CUMPLE_DIA = 15;
+      const [yy,mm,dd] = hoyMadrid();
+      const hoyTs = Date.UTC(yy, mm-1, dd);
+      let prox = Date.UTC(yy, CUMPLE_MES-1, CUMPLE_DIA);
+      if (prox < hoyTs) prox = Date.UTC(yy+1, CUMPLE_MES-1, CUMPLE_DIA);
+      const dias = Math.round((prox - hoyTs) / 86400000);
+      if (dias === 0) return txt("🎂🎉 ¡¡HOY ES EL CUMPLEAÑOS DE DOBLE!! ¡Felicidades! 🎉🎂");
+      if (dias === 1) return txt("🎂 ¡Mañana es el cumpleaños de DOBLE!");
+      return txt("🎂 Faltan " + dias + " días para el cumpleaños de DOBLE");
+    }
    const en = u.pathname.endsWith("en");
 const soloFiestas = u.pathname.includes("fiestas");
 
