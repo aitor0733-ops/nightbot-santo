@@ -73,7 +73,7 @@ export default {
         const r = await fetch("https://fortnite-api.com/v2/stats/br/v2?name=" + encodeURIComponent(NOMBRE), { headers: { "x-api-key": process.env.FN_KEY } });
         const j = await r.json();
         if (!r.ok || !j.data) return txt("No he podido leer el nivel ahora mismo. Míralo aquí: https://fortnitetracker.com/profile/all/Dobl%D0%B5/events");
-        return txt("🎖️ Doble está en el nivel " + j.data.battlePass.level + " del Pase de Batalla");
+                return txt("🎖️ " + j.data.account.name + " está en el nivel " + j.data.battlePass.level + " del Pase de Batalla");
       } catch (e) {
         return txt("No he podido consultar el nivel ahora mismo.");
       }
