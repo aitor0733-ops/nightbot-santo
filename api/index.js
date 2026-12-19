@@ -79,6 +79,47 @@ export default {
       }
     }
     
+        // !tiempo
+    if (u.pathname.includes("tiempo")) {
+      const ciudad = (u.searchParams.get("c") || "").trim() || "Barcelona";
+      const cab = { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, s-maxage=600, stale-while-revalidate=300" } };
+      const WMO = {0:["☀️","Despejado"],1:["🌤️","Mayormente despejado"],2:["⛅","Parcialmente nublado"],3:["☁️","Nublado"],45:["🌫️","Niebla"],48:["🌫️","Niebla con escarcha"],51:["🌦️","Llovizna débil"],53:["🌦️","Llovizna"],55:["🌦️","Llovizna intensa"],56:["🥶","Llovizna helada"],57:["🥶","Llovizna helada"],61:["🌧️","Lluvia débil"],63:["🌧️","Lluvia"],65:["🌧️","Lluvia fuerte"],66:["🥶","Lluvia helada"],67:["🥶","Lluvia helada"],71:["🌨️","Nieve débil"],73:["🌨️","Nieve"],75:["❄️","Nieve fuerte"],77:["🌨️","Granizo fino"],80:["🌦️","Chubascos"],81:["🌧️","Chubascos fuertes"],82:["⛈️","Chubascos violentos"],85:["🌨️","Chubascos de nieve"],86:["❄️","Chubascos de nieve fuertes"],95:["⛈️","Tormenta"],96:["⛈️","Tormenta con granizo"],99:["⛈️","Tormenta fuerte con granizo"]};
+      const DIR = ["N","NE","E","SE","S","SO","O","NO"];
+      try {
+        let p = { name: "Barcelona", latitude: 41.3851, longitude: 2.1734 };
+        if (u.searchParams.get("c") && u.searchParams.get("c").trim()) {
+          const g = await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&format=json&name=" + encodeURIComponent(ciudad))).json();
+          if (!g.results || !g.results.length) return new Response("🤷 No encuentro \"" + ciudad + "\". Prueba con otro nombre.", cab);
+          p = g.results[0];
+        }
+        const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=1")).json();
+        const c = w.current, d = w.daily;
+        const [em, desc] = WMO[c.weather_code] || ["🌡️", "Sin datos"];
+        const hora = s => s.slice(11, 16);
+        let t = em + " " + p.name + ": " + desc + ", " + Math.round(c.temperature_2m) + "°C (sensación " + Math.round(c.apparent_temperature) + "°)"
+          + " | 💧 " + c.relative_humidity_2m + "%"
+          + " | 💨 " + Math.round(c.wind_speed_10m) + " km/h " + DIR[Math.round(c.wind_direction_10m / 45) % 8] + " (rachas " + Math.round(c.wind_gusts_10m) + ")"
+          + " | 🌡️ " + Math.round(d.temperature_2m_min[0]) + "°/" + Math.round(d.temperature_2m_max[0]) + "°"
+          + " | ☔ " + (d.precipitation_probability_max[0] ?? "-") + "% (" + d.precipitation_sum[0] + " mm)"
+          + " | 🌅 " + hora(d.sunrise[0]) + " 🌇 " + hora(d.sunset[0])
+          + " | ☀️ UV " + Math.round(d.uv_index_max[0]);
+        const a = [], rg = d.wind_gusts_10m_max[0], dc = d.weather_code[0];
+        if (rg >= 90) a.push("🚨 rachas de " + Math.round(rg) + " km/h");
+        else if (rg >= 70) a.push("💨 rachas fuertes de " + Math.round(rg) + " km/h");
+        if ([95,96,99].includes(dc) || [95,96,99].includes(c.weather_code)) a.push("⛈️ tormenta");
+        if ([71,73,75,77,85,86].includes(dc)) a.push("❄️ nieve");
+        if (d.precipitation_sum[0] >= 40) a.push("🌊 lluvias muy intensas");
+        else if (d.precipitation_sum[0] >= 20) a.push("🌧️ lluvias intensas");
+        if (d.temperature_2m_max[0] >= 38) a.push("🔥 calor extremo");
+        else if (d.temperature_2m_max[0] >= 35) a.push("🥵 mucho calor");
+        if (d.temperature_2m_min[0] <= -5) a.push("🥶 frío intenso");
+        else if (d.temperature_2m_min[0] <= 0) a.push("🧊 helada");
+        if (a.length) t = "⚠️ " + a.join(" + ") + " ⚠️ " + t;
+        return new Response(t + " · Open-Meteo.com", cab);
+      } catch (e) {
+        return new Response("No he podido consultar el tiempo ahora mismo.", cab);
+      }
+    }
     // !servidores
     if (u.pathname.includes("servidores")) {
       try {
