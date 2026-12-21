@@ -120,6 +120,20 @@ export default {
         return new Response("No he podido consultar el tiempo ahora mismo.", cab);
       }
     }
+    // !modtime
+    if (u.pathname.includes("modtime")) {
+      const [yy, mm, dd] = hoyMadrid();
+      const hoy = Date.UTC(yy, mm - 1, dd);
+      let meses = (yy - 2026) * 12 + (mm - 9);
+      if (dd < 29) meses--;
+      const dias = Math.round((hoy - Date.UTC(2026, 8 + meses, 29)) / 86400000);
+      const m = meses + (meses === 1 ? " mes" : " meses");
+      const d = dias + (dias === 1 ? " día" : " días");
+      const sig = (Math.floor(meses / 6) + 1) * 6;
+      const f = new Date(Date.UTC(2026, 8 + sig, 29));
+      const fecha = f.getUTCDate() + "/" + (f.getUTCMonth() + 1) + "/" + f.getUTCFullYear();
+      return txt("🛡️ AitorCrespo lleva " + m + " y " + d + " de moderador en el canal | Próximo aniversario de mod: " + fecha + " (" + sig + " meses)");
+    }
     // !servidores
     if (u.pathname.includes("servidores")) {
       try {
