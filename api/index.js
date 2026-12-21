@@ -120,6 +120,32 @@ export default {
         return new Response("No he podido consultar el tiempo ahora mismo.", cab);
       }
     }
+    // !modtime (varios mods)
+    if (u.pathname.includes("modtime")) {
+      const MODS = {
+        "aitorcrespo": { nombre: "AitorCrespo", a: 2026, m: 9, d: 29 },
+        "manukendaa": { nombre: "MANUKENDAA", a: null, m: null, d: null }
+      };
+      const quien = (u.searchParams.get("u") || "").toLowerCase().trim();
+      const pedido = (u.searchParams.get("q") || "").toLowerCase().trim().replace(/^@/, "");
+      const mod = MODS[pedido] || MODS[quien] || MODS["aitorcrespo"];
+      if (!mod.a) return txt("🛡️ Aún no tengo la fecha de mod de " + mod.nombre);
+      const [yy, mm, dd] = hoyMadrid();
+      const hoy = Date.UTC(yy, mm - 1, dd);
+      let meses = (yy - mod.a) * 12 + (mm - mod.m);
+      if (dd < mod.d) meses--;
+      const dias = Math.round((hoy - Date.UTC(mod.a, mod.m - 1 + meses, mod.d)) / 86400000);
+      const pl = (n, s, p) => n + " " + (n === 1 ? s : p);
+      const partes = [];
+      if (meses >= 12) partes.push(pl(Math.floor(meses / 12), "año", "años"));
+      if (meses % 12 > 0) partes.push(pl(meses % 12, "mes", "meses"));
+      partes.push(pl(dias, "día", "días"));
+      const tiempo = partes.length > 1 ? partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1] : partes[0];
+      const sig = (Math.floor(meses / 6) + 1) * 6;
+      const f = new Date(Date.UTC(mod.a, mod.m - 1 + sig, mod.d));
+      const fecha = f.getUTCDate() + "/" + (f.getUTCMonth() + 1) + "/" + f.getUTCFullYear();
+      return txt("🛡️ " + mod.nombre + " lleva " + tiempo + " de moderador en el canal | Próximo aniversario de mod: " + fecha + " (" + sig + " meses)");
+    }
     // !modtime
     if (u.pathname.includes("modtime")) {
       const [yy, mm, dd] = hoyMadrid();
