@@ -124,7 +124,7 @@ export default {
     if (u.pathname.includes("modtime")) {
       const MODS = {
         "aitorcrespo": { nombre: "AitorCrespo", a: 2026, m: 9, d: 29 },
-        "manukendaa": { nombre: "MANUKENDAA", a: null, m: null, d: null }
+        "manukendaa": { nombre: "MANUKENDAA", a: 2024, m: 4, d: 1 }
       };
       const quien = (u.searchParams.get("u") || "").toLowerCase().trim();
       const pedido = (u.searchParams.get("q") || "").toLowerCase().trim().replace(/^@/, "");
